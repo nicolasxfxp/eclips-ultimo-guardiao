@@ -127,7 +127,7 @@ class GameScene extends Phaser.Scene {
     button(790,438,'⚔',()=>this.attack());
     button(860,438,'⬆',()=>this.jump());
     button(790,365,'✦',()=>this.eclipse());
-    button(860,365,'🛡',()=>this.blocking=true,()=>this.blocking=false);
+    button(860,365,'🛡',()=>this.touchBlocking=true,()=>this.touchBlocking=false);
   }
   pressed(name){
     const key=this.bindings[name];
@@ -182,10 +182,10 @@ class GameScene extends Phaser.Scene {
     if(left){this.player.body.setVelocityX(-230);this.player.setScale(-1,1);}
     else if(right){this.player.body.setVelocityX(230);this.player.setScale(1,1);}
     else this.player.body.setVelocityX(0);
-    if((Phaser.Input.Keyboard.JustDown(this.cursors.up)||Phaser.Input.Keyboard.JustDown(this.cursors.space)||this.pressed('jump'))&&(this.player.body.blocked.down||this.player.body.touching.down))this.jump();
+    if((Phaser.Input.Keyboard.JustDown(this.cursors.up)||Phaser.Input.Keyboard.JustDown(this.cursors.space)||Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey(this.bindings.jump)))&&(this.player.body.blocked.down||this.player.body.touching.down))this.jump();
     if(Phaser.Input.Keyboard.JustDown(this.keys.J)||Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey(this.bindings.attack)))this.attack();
-    this.blocking=this.blocking||this.pressed('block');
-    if(this.pressed('eclipse'))this.eclipse();
+    this.blocking=this.touchBlocking||this.pressed('block');
+    if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey(this.bindings.eclipse)))this.eclipse();
     this.enemies.getChildren().forEach(e=>{
       if(!e.active)return;
       if(Math.abs(e.x-this.player.x)<210){e.body.setVelocityX(e.x>this.player.x?-55:55);}
